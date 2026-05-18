@@ -57,9 +57,26 @@ git config user.name "Jun Li"
 
 - API 密钥存储在浏览器 IndexedDB 中，不在源码文件内，无需担心泄露
 - `.gitignore` 已排除：`node_modules/`、`dist/`、`test-screenshots/`、`*.local`、`.DS_Store`
-- `tsconfig.tsbuildinfo` 是编译产物，建议加入 `.gitignore`
+- `tsconfig.tsbuildinfo` 已加入 `.gitignore`（编译产物）
 - 大型二进制文件不要提交
 - 每次推送前运行 `npx tsc --noEmit` 确保无类型错误
+
+---
+
+## 本次更新 (2026-05-19, 配置维护)
+
+### 变更
+1. **.gitignore** — 添加 `tsconfig.tsbuildinfo` 排除编译产物
+2. **README.md** — 版本状态同步：M5 进行中 → M5 已完成
+3. **PUSH.md** — tsconfig.tsbuildinfo 说明更新
+
+### 提交信息模板
+
+```
+chore: 配置文件维护
+- .gitignore 添加 tsconfig.tsbuildinfo
+- README.md 版本状态同步 M5 已完成
+```
 
 ---
 
