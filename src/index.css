@@ -2,43 +2,66 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Literary Bronze — Design System
+ * Night: Copper-gold text on manuscript-black (warm, focused, literary)
+ * Day: Standard literary-light (clean, warm undertones)
+ */
+
 :root, .dark {
-  --bg-app: #030712;
-  --bg-panel: #111827;
-  --bg-surface: #1f2937;
-  --bg-surface-hover: rgba(31, 41, 55, 0.5);
-  --bg-surface-light: rgba(31, 41, 55, 0.3);
-  --border-default: #1f2937;
-  --border-subtle: #374151;
-  --text-primary: #ffffff;
-  --text-secondary: #d1d5db;
-  --text-tertiary: #9ca3af;
-  --text-muted: #6b7280;
-  --accent: #818cf8;
-  --accent-dark: #4f46e5;
+  /* Background: manuscript-black gradient base */
+  --bg-app: #0A0A0C;
+  --bg-panel: #111114;
+  --bg-surface: #1C1A18;
+  --bg-surface-hover: rgba(44, 40, 36, 0.5);
+  --bg-surface-light: rgba(44, 40, 36, 0.3);
+
+  /* Borders: dark bronze — subtle warmth */
+  --border-default: #2A2520;
+  --border-subtle: #3A3430;
+
+  /* Text: copper-gold hierarchy (manuscript-inspired) */
+  --text-primary: #E8D5A3;
+  --text-secondary: #C4A265;
+  --text-tertiary: #A08858;
+  --text-muted: #6B5C42;
+
+  /* Accent: illuminated gold */
+  --accent: #D4A843;
+  --accent-dark: #B8891E;
 }
 
 .light {
-  --bg-app: #f9fafb;
-  --bg-panel: #ffffff;
-  --bg-surface: #f3f4f6;
-  --bg-surface-hover: rgba(243, 244, 246, 0.8);
-  --bg-surface-light: rgba(243, 244, 246, 0.5);
-  --border-default: #e5e7eb;
-  --border-subtle: #d1d5db;
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-tertiary: #6b7280;
-  --text-muted: #9ca3af;
-  --accent: #4f46e5;
-  --accent-dark: #4338ca;
+  /* Background: standard literary white */
+  --bg-app: #FAF9F6;
+  --bg-panel: #FFFFFF;
+  --bg-surface: #F3F1ED;
+  --bg-surface-hover: rgba(243, 241, 237, 0.8);
+  --bg-surface-light: rgba(243, 241, 237, 0.5);
+
+  /* Borders: warm gray */
+  --border-default: #E5E0D8;
+  --border-subtle: #D4CEC4;
+
+  /* Text: warm dark gray with subtle brown undertone */
+  --text-primary: #1A1815;
+  --text-secondary: #4A4440;
+  --text-tertiary: #7A7268;
+  --text-muted: #A09888;
+
+  /* Accent: warm gold */
+  --accent: #B8891E;
+  --accent-dark: #9A7016;
 }
 
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Microsoft YaHei", sans-serif;
+    "Microsoft YaHei", "Noto Serif SC", "Source Han Serif SC", serif;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-app);
+  color: var(--text-secondary);
 }
 
 .tiptap p.is-editor-empty:first-child::before {
@@ -53,15 +76,16 @@ body {
   outline: none;
   min-height: 100%;
   padding: 2rem;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   line-height: 2;
+  color: var(--text-primary);
 }
 
 .tiptap p {
   margin: 0.5em 0;
 }
 
-/* Scrollbar */
+/* Scrollbar — subtle bronze */
 ::-webkit-scrollbar {
   width: 6px;
 }

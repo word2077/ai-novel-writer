@@ -293,8 +293,8 @@ ${lastText}
               onClick={() => { setMode(v); setGeneratedText(''); setConsistencyResult(null) }}
               className={`py-1.5 text-xs rounded transition-colors ${
                 mode === v
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-gray-800 text-gray-400 hover:text-gray-200'
+                  ? 'bg-[var(--accent)] text-[var(--text-primary)]'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
               }`}>
               {label}
             </button>
@@ -316,21 +316,21 @@ ${lastText}
         {/* Params */}
         <div className="space-y-2">
           <div>
-            <label className="text-[10px] text-gray-500 flex justify-between">
-              <span>创造性</span><span className="text-indigo-400">{temperature}</span>
+            <label className="text-[10px] text-[var(--text-muted)] flex justify-between">
+              <span>创造性</span><span className="text-[var(--accent)]">{temperature}</span>
             </label>
             <input type="range" min="0" max="1.5" step="0.1" value={temperature}
               onChange={(e) => setTemperature(parseFloat(e.target.value))}
-              className="w-full accent-indigo-500 h-1" />
+              className="w-full accent-[var(--accent)] h-1" />
           </div>
           <div>
-            <label className="text-[10px] text-gray-500 flex justify-between">
-              <span>长度</span><span className="text-indigo-400">{maxTokens}t</span>
+            <label className="text-[10px] text-[var(--text-muted)] flex justify-between">
+              <span>长度</span><span className="text-[var(--accent)]">{maxTokens}t</span>
             </label>
             <select value={maxTokens}
               onChange={(e) => setMaxTokens(parseInt(e.target.value))}
-              className="w-full px-2 py-1 text-xs bg-gray-800 border border-gray-700 rounded text-white
-                         focus:outline-none focus:border-indigo-500">
+              className="w-full px-2 py-1 text-xs bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded text-[var(--text-primary)]
+                         focus:outline-none focus:border-[var(--accent)]">
               <option value={256}>256</option>
               <option value={512}>512</option>
               <option value={1024}>1024</option>
@@ -347,7 +347,7 @@ ${lastText}
             className={`w-full py-2 rounded text-xs font-medium transition-colors ${
               generating
                 ? 'bg-red-600 hover:bg-red-500 text-white'
-                : 'bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40'
+                : 'bg-[var(--accent)] hover:bg-[var(--accent-dark)] text-[var(--text-primary)] disabled:opacity-40'
             }`}>
             {generating ? '⏹ 停止' : `✏️ ${mode === 'continue' ? 'AI续写' : mode === 'polish' ? 'AI润色' : mode === 'expand' ? 'AI扩写' : 'AI缩减'}`}
           </button>
@@ -355,7 +355,7 @@ ${lastText}
           <button
             onClick={handleGenerateSummary}
             disabled={!apiKey || !currentChapter || generating}
-            className="w-full py-1.5 rounded text-xs bg-gray-800 text-gray-400 hover:text-gray-200
+            className="w-full py-1.5 rounded text-xs bg-[var(--bg-surface)] text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]
                        transition-colors disabled:opacity-40">
             📋 生成摘要与关键事件
           </button>
@@ -370,8 +370,8 @@ ${lastText}
           📐 AI 结构规划建议
         </button>
         {plannerResult && (
-          <div className="bg-gray-800/50 border border-gray-700 rounded-lg p-2.5">
-            <p className="text-xs text-gray-300 whitespace-pre-wrap">{plannerResult}</p>
+          <div className="bg-[var(--bg-surface)]/50 border border-[var(--border-subtle)] rounded-lg p-2.5">
+            <p className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap">{plannerResult}</p>
           </div>
         )}
 
@@ -379,8 +379,8 @@ ${lastText}
         {generatedText && (
           <div className="space-y-2">
             <div ref={outputRef}
-              className="bg-gray-900 border border-gray-800 rounded-lg p-2.5 max-h-48 overflow-y-auto">
-              <p className="text-xs text-gray-300 whitespace-pre-wrap leading-relaxed">{generatedText}</p>
+              className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-lg p-2.5 max-h-48 overflow-y-auto">
+              <p className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap leading-relaxed">{generatedText}</p>
             </div>
             <div className="flex gap-1.5">
               <button onClick={handleInsert}
@@ -391,8 +391,8 @@ ${lastText}
               </button>
               <button onClick={() => { setGeneratedText(''); handleEdit() }}
                 disabled={generating}
-                className="flex-1 py-1 text-[10px] rounded bg-gray-800 text-gray-400
-                           hover:bg-gray-700 disabled:opacity-40">
+                className="flex-1 py-1 text-[10px] rounded bg-[var(--bg-surface)] text-[var(--text-tertiary)]
+                           hover:bg-[var(--bg-surface)] disabled:opacity-40">
                 重新生成
               </button>
             </div>
@@ -423,19 +423,19 @@ ${lastText}
                     ? 'bg-red-900/20 border-red-500/30 text-red-300'
                     : c.severity === 'medium'
                     ? 'bg-yellow-900/20 border-yellow-500/30 text-yellow-300'
-                    : 'bg-gray-800/30 border-gray-700 text-gray-400'
+                    : 'bg-[var(--bg-surface)]/30 border-[var(--border-subtle)] text-[var(--text-tertiary)]'
                 }`}>
                 <div className="flex items-center gap-1 mb-1">
                   <span className={`text-[10px] px-1 rounded ${
                     c.severity === 'high' ? 'bg-red-600/30' :
-                    c.severity === 'medium' ? 'bg-yellow-600/30' : 'bg-gray-600/30'
+                    c.severity === 'medium' ? 'bg-yellow-600/30' : 'bg-[var(--bg-surface)]/50'
                   }`}>
                     {c.severity === 'high' ? '严重' : c.severity === 'medium' ? '中等' : '轻微'}
                   </span>
                   <span className="font-medium">{c.location.slice(0, 60)}{c.location.length > 60 ? '...' : ''}</span>
                 </div>
                 <p className="text-[11px] mb-1">矛盾: {c.contradiction}</p>
-                <p className="text-[10px] text-gray-500">建议: {c.suggestion}</p>
+                <p className="text-[10px] text-[var(--text-muted)]">建议: {c.suggestion}</p>
               </div>
             ))}
           </div>
@@ -445,7 +445,7 @@ ${lastText}
         )}
 
         {/* Inspiration suggestions */}
-        <div className="border-t border-gray-800 pt-2">
+        <div className="border-t border-[var(--border-default)] pt-2">
           <button
             onClick={generatingSuggestions ? () => sugAbortRef.current?.abort() : () => handleInspiration()}
             disabled={!apiKey || !currentChapter}

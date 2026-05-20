@@ -34,7 +34,7 @@ export default function SettingsModal({ onClose }: Props) {
                 onClick={() => theme !== 'dark' && toggleTheme()}
                 className={`flex-1 py-2 text-sm rounded-lg border transition-colors ${
                   theme === 'dark'
-                    ? 'bg-indigo-600 text-white border-indigo-500'
+                    ? 'bg-[var(--accent)] text-[var(--text-primary)] border-[var(--accent)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--text-tertiary)]'
                 }`}
               >
@@ -44,7 +44,7 @@ export default function SettingsModal({ onClose }: Props) {
                 onClick={() => theme !== 'light' && toggleTheme()}
                 className={`flex-1 py-2 text-sm rounded-lg border transition-colors ${
                   theme === 'light'
-                    ? 'bg-indigo-600 text-white border-indigo-500'
+                    ? 'bg-[var(--accent)] text-[var(--text-primary)] border-[var(--accent)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--text-tertiary)]'
                 }`}
               >
@@ -60,7 +60,7 @@ export default function SettingsModal({ onClose }: Props) {
               onChange={(e) => setKey(e.target.value)}
               placeholder="sk-..."
               className="w-full px-3 py-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)]
-                         placeholder-[var(--text-muted)] focus:outline-none focus:border-indigo-500"
+                         placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
             />
           </div>
 
@@ -68,7 +68,7 @@ export default function SettingsModal({ onClose }: Props) {
             <label className="text-sm text-[var(--text-tertiary)] mb-1 block">默认模型</label>
             <select value={mdl} onChange={(e) => setMdl(e.target.value)}
               className="w-full px-3 py-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)]
-                         focus:outline-none focus:border-indigo-500">
+                         focus:outline-none focus:border-[var(--accent)]">
               <option value="deepseek-chat">deepseek-chat</option>
               <option value="deepseek-reasoner">deepseek-reasoner</option>
             </select>
@@ -76,20 +76,20 @@ export default function SettingsModal({ onClose }: Props) {
 
           <div>
             <label className="text-sm text-[var(--text-tertiary)] mb-1 flex justify-between">
-              <span>默认创造性</span><span className="text-indigo-400">{temp}</span>
+              <span>默认创造性</span><span className="text-[var(--accent)]">{temp}</span>
             </label>
             <input type="range" min="0" max="1.5" step="0.1" value={temp}
               onChange={(e) => setTemp(parseFloat(e.target.value))}
-              className="w-full accent-indigo-500" />
+              className="w-full accent-[var(--accent)]" />
           </div>
 
           <div>
             <label className="text-sm text-[var(--text-tertiary)] mb-1 flex justify-between">
-              <span>默认最大长度</span><span className="text-indigo-400">{tokens} tokens</span>
+              <span>默认最大长度</span><span className="text-[var(--accent)]">{tokens} tokens</span>
             </label>
             <select value={tokens} onChange={(e) => setTokens(parseInt(e.target.value))}
               className="w-full px-3 py-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)]
-                         focus:outline-none focus:border-indigo-500">
+                         focus:outline-none focus:border-[var(--accent)]">
               <option value={256}>256</option>
               <option value={512}>512</option>
               <option value={1024}>1024</option>
@@ -105,7 +105,7 @@ export default function SettingsModal({ onClose }: Props) {
             取消
           </button>
           <button onClick={handleSave}
-            className="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition-colors">
+            className="px-4 py-2 rounded-lg bg-[var(--accent)] text-[var(--text-primary)] hover:bg-[var(--accent-dark)] transition-colors">
             保存
           </button>
         </div>

@@ -201,7 +201,7 @@ ${textContent.slice(-2000) || '（开始写作）'}
               step="0.1"
               value={temperature}
               onChange={(e) => setTemperature(parseFloat(e.target.value))}
-              className="w-full accent-indigo-500"
+              className="w-full accent-[var(--accent)]"
             />
             <div className="flex justify-between text-[10px] text-gray-600 mt-0.5">
               <span>严谨</span><span>创意</span>

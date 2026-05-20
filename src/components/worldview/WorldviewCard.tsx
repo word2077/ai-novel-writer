@@ -32,7 +32,7 @@ export default function WorldviewCard({ entry, onUpdate, onDelete }: Props) {
   ]
 
   const borderClr = typeColors[entry.type] || 'border-l-gray-500'
-  const badgeClr = typeBadgeColors[entry.type] || 'text-gray-400 bg-gray-900/20'
+  const badgeClr = typeBadgeColors[entry.type] || 'text-[var(--text-tertiary)] bg-[var(--bg-panel)]/20'
 
   const handleSave = () => {
     onUpdate(entry.id, {
@@ -45,8 +45,8 @@ export default function WorldviewCard({ entry, onUpdate, onDelete }: Props) {
   }
 
   return (
-    <div className={`bg-gray-800/40 border border-gray-700/50 border-l-2 ${borderClr} rounded-lg overflow-hidden
-      hover:border-gray-600/50 transition-colors group`}>
+    <div className={`bg-[var(--bg-surface)]/40 border border-[var(--border-subtle)]/50 border-l-2 ${borderClr} rounded-lg overflow-hidden
+      hover:border-[var(--border-default)]/50 transition-colors group`}>
       <div className="p-3 flex items-start justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 mb-1">
@@ -56,11 +56,11 @@ export default function WorldviewCard({ entry, onUpdate, onDelete }: Props) {
             {editing ? (
               <input value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="text-sm font-medium bg-gray-700 text-white px-1.5 py-0.5 rounded
-                           focus:outline-none focus:ring-1 focus:ring-indigo-500 flex-1"
+                className="text-sm font-medium bg-[var(--bg-surface)] text-[var(--text-primary)] px-1.5 py-0.5 rounded
+                           focus:outline-none focus:ring-1 focus:ring-[var(--accent)] flex-1"
                 autoFocus />
             ) : (
-              <h4 className="text-sm font-medium text-white truncate">{entry.name}</h4>
+              <h4 className="text-sm font-medium text-[var(--text-primary)] truncate">{entry.name}</h4>
             )}
           </div>
 
@@ -77,16 +77,16 @@ export default function WorldviewCard({ entry, onUpdate, onDelete }: Props) {
                 </div>
               ))}
               <div className="flex items-center gap-2">
-                <label className="text-[10px] text-gray-500 w-12 flex-shrink-0 text-right">标签</label>
+                <label className="text-[10px] text-[var(--text-muted)] w-12 flex-shrink-0 text-right">标签</label>
                 <input value={tags} onChange={(e) => setTags(e.target.value)}
                   placeholder="逗号分隔"
-                  className="flex-1 text-xs bg-gray-700 border border-gray-600 rounded px-1.5 py-0.5
-                             text-gray-300 placeholder-gray-600 focus:outline-none focus:border-indigo-500" />
+                  className="flex-1 text-xs bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded px-1.5 py-0.5
+                             text-[var(--text-secondary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]" />
               </div>
               <textarea value={notes} onChange={(e) => setNotes(e.target.value)}
                 placeholder="备注..." rows={3}
-                className="w-full text-xs bg-gray-700 border border-gray-600 rounded px-1.5 py-0.5
-                           text-gray-300 placeholder-gray-600 focus:outline-none focus:border-indigo-500 resize-none" />
+                className="w-full text-xs bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded px-1.5 py-0.5
+                           text-[var(--text-secondary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] resize-none" />
             </div>
           ) : (
             <>
@@ -94,18 +94,18 @@ export default function WorldviewCard({ entry, onUpdate, onDelete }: Props) {
                 {attrDefs
                   .filter((def: { key: string; label: string; placeholder: string }) => attrs[def.key])
                   .map((def: { key: string; label: string; placeholder: string }) => (
-                    <span key={def.key} className="text-[10px] text-gray-500">
-                      <span className="text-gray-600">{def.label}:</span> {attrs[def.key]}
+                    <span key={def.key} className="text-[10px] text-[var(--text-muted)]">
+                      <span className="text-[var(--text-muted)]">{def.label}:</span> {attrs[def.key]}
                     </span>
                   ))}
               </div>
               {entry.notes && (
-                <p className="text-xs text-gray-400 mt-1.5 line-clamp-2">{entry.notes}</p>
+                <p className="text-xs text-[var(--text-tertiary)] mt-1.5 line-clamp-2">{entry.notes}</p>
               )}
               {entry.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1 mt-1.5">
                   {entry.tags.map((tag) => (
-                    <span key={tag} className="text-[9px] px-1.5 py-0.5 bg-gray-700/50 text-gray-400 rounded-full">
+                    <span key={tag} className="text-[9px] px-1.5 py-0.5 bg-[var(--bg-surface)]/50 text-[var(--text-tertiary)] rounded-full">
                       {tag}
                     </span>
                   ))}
@@ -121,7 +121,7 @@ export default function WorldviewCard({ entry, onUpdate, onDelete }: Props) {
               if (editing) handleSave()
               else { setName(entry.name); setNotes(entry.notes); setAttrs({ ...entry.attributes }); setTags(entry.tags.join(', ')); setEditing(true) }
             }}
-            className="p-1 text-gray-600 hover:text-indigo-400 transition-colors"
+            className="p-1 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
             title={editing ? '保存' : '编辑'}>
             {editing ? (
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -135,7 +135,7 @@ export default function WorldviewCard({ entry, onUpdate, onDelete }: Props) {
             )}
           </button>
           <button onClick={() => onDelete(entry.id)}
-            className="p-1 text-gray-600 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+            className="p-1 text-[var(--text-muted)] hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
             title="删除">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 6L6 18M6 6l12 12" />

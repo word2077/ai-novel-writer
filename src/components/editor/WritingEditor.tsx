@@ -107,9 +107,9 @@ const WritingEditor = forwardRef<EditorRef>(function WritingEditor(_props, ref) 
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden">
-      <div className="px-6 py-2.5 border-b border-gray-800 flex items-center justify-between flex-shrink-0">
+      <div className="px-6 py-2.5 border-b border-[var(--border-default)] flex items-center justify-between flex-shrink-0">
         <div className="flex items-center gap-4">
-          <h1 className="text-base font-medium text-white">
+          <h1 className="text-base font-medium text-[var(--text-primary)]">
             {currentChapter.title}
           </h1>
           {currentChapter.status === 'draft' && (
@@ -118,10 +118,10 @@ const WritingEditor = forwardRef<EditorRef>(function WritingEditor(_props, ref) 
             </span>
           )}
         </div>
-        <div className="flex items-center gap-3 text-xs text-gray-500">
+        <div className="flex items-center gap-3 text-xs text-[var(--text-muted)]">
           <span>字数: {wordCount}</span>
           {saving ? (
-            <span className="text-indigo-400">保存中...</span>
+            <span className="text-[var(--accent)]">保存中...</span>
           ) : (
             <span>已自动保存</span>
           )}

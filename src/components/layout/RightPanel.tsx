@@ -211,7 +211,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
       <div key={node.id}>
         <div
           className={`flex items-center gap-1 py-1 px-2 cursor-pointer text-xs transition-colors
-            ${isCurrent ? 'bg-indigo-600/10 text-indigo-400' : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]/30'}
+            ${isCurrent ? 'bg-[var(--accent)]/10 text-[var(--accent)]' : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]/30'}
           `}
           style={{ paddingLeft: 8 + depth * 14 }}
           onClick={() => {
@@ -224,7 +224,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
             {isCompleted ? (
               <span className="text-green-500 text-[10px]">✓</span>
             ) : isCurrent ? (
-              <span className="text-indigo-400 text-[10px]">●</span>
+              <span className="text-[var(--accent)] text-[10px]">●</span>
             ) : (
               <span className="text-[8px]">{icon}</span>
             )}
@@ -247,7 +247,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
           <button key={t}
             onClick={() => setTab(t)}
             className={`flex-1 py-2 text-[11px] font-medium transition-colors ${
-              tab === t ? 'text-indigo-400 border-b-2 border-indigo-500 bg-[var(--bg-surface)]/30' : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
+              tab === t ? 'text-[var(--accent)] border-b-2 border-[var(--accent)] bg-[var(--bg-surface)]/30' : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
             }`}>
             {t === 'toc' ? '目录' : t === 'ai' ? 'AI创作' : t === 'memory' ? '记忆' : '统计'}
           </button>
@@ -262,8 +262,8 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
             <button
               onClick={handleAutoAssign}
               disabled={!apiKey || generatingPlan || outlineNodes.length === 0}
-              className="w-full py-1.5 text-xs rounded bg-indigo-600/20 text-indigo-400
-                         hover:bg-indigo-600/40 transition-colors disabled:opacity-40"
+              className="w-full py-1.5 text-xs rounded bg-[var(--accent)]/20 text-[var(--accent)]
+                         hover:bg-[var(--accent)]/40 transition-colors disabled:opacity-40"
             >
               {generatingPlan ? '🤖 生成中...' : '🤖 AI 自动分卷'}
             </button>
@@ -273,7 +273,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
                   onClick={() => setEditingPlan(volumePlan)}
                   className={`flex-1 py-1 text-[10px] rounded transition-colors ${
                     editingPlan
-                      ? 'bg-indigo-600/30 text-indigo-300'
+                      ? 'bg-[var(--accent)]/30 text-[var(--accent)]'
                       : 'bg-[var(--bg-surface)] text-[var(--text-tertiary)]'
                   }`}
                 >
@@ -304,7 +304,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
                       value={vol.title}
                       onChange={(e) => updateVolTitle(vol.id, e.target.value)}
                       className="flex-1 text-xs bg-transparent text-[var(--text-primary)] font-medium
-                                 focus:outline-none border-b border-transparent focus:border-indigo-500"
+                                 focus:outline-none border-b border-transparent focus:border-[var(--accent)]"
                     />
                     <button onClick={() => removeVolume(vol.id)}
                       className="text-[var(--text-muted)] hover:text-red-400 text-[10px]">✕</button>
@@ -317,14 +317,14 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
                           value={ch.title}
                           onChange={(e) => updateChTitle(ch.id, e.target.value)}
                           className="flex-1 bg-transparent text-[var(--text-secondary)]
-                                     focus:outline-none border-b border-transparent focus:border-indigo-500"
+                                     focus:outline-none border-b border-transparent focus:border-[var(--accent)]"
                         />
                         <input
                           type="number"
                           value={ch.estimatedWords}
                           onChange={(e) => updateChWords(ch.id, parseInt(e.target.value) || 0)}
                           className="w-14 text-right bg-transparent text-[var(--text-muted)]
-                                     focus:outline-none border-b border-transparent focus:border-indigo-500 [appearance:textfield]
+                                     focus:outline-none border-b border-transparent focus:border-[var(--accent)] [appearance:textfield]
                                      [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                           min={500}
                           step={500}
@@ -336,7 +336,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
                     ))}
                     <button
                       onClick={() => addChapterToVol(vol.id)}
-                      className="text-[10px] text-indigo-400 hover:text-indigo-300 ml-4"
+                      className="text-[10px] text-[var(--accent)] hover:text-[var(--accent)] ml-4"
                     >
                       + 添加章
                     </button>

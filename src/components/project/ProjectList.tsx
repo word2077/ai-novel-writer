@@ -26,14 +26,14 @@ export default function ProjectList() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 flex flex-col items-center justify-center p-8">
+    <div className="min-h-screen bg-[var(--bg-app)] flex flex-col items-center justify-center p-8">
       <div className="w-full max-w-3xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-2">
-          <h1 className="text-3xl font-bold text-white">AI小说创作助手</h1>
+          <h1 className="text-3xl font-bold text-[var(--text-primary)]">AI小说创作助手</h1>
           <button
             onClick={() => setShowSettings(true)}
-            className="p-2 rounded-lg bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700 transition-colors"
+            className="p-2 rounded-lg bg-[var(--bg-surface)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors"
             title="全局设置"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -42,7 +42,7 @@ export default function ProjectList() {
             </svg>
           </button>
         </div>
-        <p className="text-gray-400 mb-8">用AI辅助创作长中篇小说，保持世界观与情节的连贯性</p>
+        <p className="text-[var(--text-tertiary)] mb-8">用AI辅助创作长中篇小说，保持世界观与情节的连贯性</p>
 
         {/* Project cards */}
         {projects.length > 0 && (
@@ -50,21 +50,21 @@ export default function ProjectList() {
             {projects.map((p) => (
               <div key={p.id}
                 onClick={() => navigate(`/project/${p.id}`)}
-                className="bg-gray-900 border border-gray-800 rounded-xl p-5 cursor-pointer
-                           hover:border-indigo-500/50 transition-all group">
+                className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-xl p-5 cursor-pointer
+                           hover:border-[var(--accent)]/50 transition-all group">
                 <div className="flex items-start justify-between">
                   <div>
-                    <h3 className="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">
+                    <h3 className="text-lg font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
                       {p.name}</h3>
-                    <p className="text-sm text-gray-500 mt-1">作者: {p.author || '未署名'}</p>
-                    <p className="text-xs text-gray-600 mt-1 line-clamp-2">{p.stylePrompt || '未设定风格'}</p>
-                    <p className="text-xs text-gray-700 mt-1">
+                    <p className="text-sm text-[var(--text-muted)] mt-1">作者: {p.author || '未署名'}</p>
+                    <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-2">{p.stylePrompt || '未设定风格'}</p>
+                    <p className="text-xs text-[var(--text-muted)] mt-1">
                       {new Date(p.updatedAt).toLocaleDateString('zh-CN')}
                     </p>
                   </div>
                   <button
                     onClick={(e) => { e.stopPropagation(); setDeleteId(p.id) }}
-                    className="p-1 text-gray-700 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
+                    className="p-1 text-[var(--text-muted)] hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14" />
@@ -77,7 +77,7 @@ export default function ProjectList() {
         )}
 
         {projects.length === 0 && (
-          <div className="text-center py-16 text-gray-500">
+          <div className="text-center py-16 text-[var(--text-muted)]">
             <p className="text-lg mb-2">还没有创作项目</p>
             <p>点击下方按钮开始你的第一部小说</p>
           </div>
@@ -85,7 +85,7 @@ export default function ProjectList() {
 
         <button
           onClick={() => setShowCreate(true)}
-          className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors font-medium">
+          className="px-6 py-3 bg-[var(--accent)] hover:bg-[var(--accent)] text-[var(--text-primary)] rounded-lg transition-colors font-medium">
           + 创建新项目
         </button>
       </div>
@@ -98,14 +98,14 @@ export default function ProjectList() {
 
       {deleteId && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-6 w-96">
-            <h3 className="text-lg font-semibold text-white mb-2">确认删除</h3>
-            <p className="text-gray-400 mb-4">删除项目后，所有章节和设定将永久丢失。</p>
+          <div className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-xl p-6 w-96">
+            <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-2">确认删除</h3>
+            <p className="text-[var(--text-tertiary)] mb-4">删除项目后，所有章节和设定将永久丢失。</p>
             <div className="flex gap-3 justify-end">
               <button onClick={() => setDeleteId(null)}
-                className="px-4 py-2 rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700">取消</button>
+                className="px-4 py-2 rounded-lg bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]">取消</button>
               <button onClick={() => handleDelete(deleteId)}
-                className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-500">确认删除</button>
+                className="px-4 py-2 rounded-lg bg-red-600 text-[var(--text-primary)] hover:bg-red-500">确认删除</button>
             </div>
           </div>
         </div>

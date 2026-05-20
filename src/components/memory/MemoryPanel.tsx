@@ -99,15 +99,15 @@ export default function MemoryPanel() {
   return (
     <div className="flex flex-col h-full">
       {/* Tabs */}
-      <div className="flex border-b border-gray-800">
+      <div className="flex border-b border-[var(--border-default)]">
         {(['context', 'worldview', 'events'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`flex-1 py-2 text-xs font-medium transition-colors ${
               activeTab === tab
-                ? 'text-indigo-400 border-b-2 border-indigo-500'
-                : 'text-gray-500 hover:text-gray-300'
+                ? 'text-[var(--accent)] border-b-2 border-[var(--accent)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
             }`}
           >
             {tab === 'context' ? '当前记忆' : tab === 'worldview' ? '世界观' : '摘要/事件'}
@@ -123,7 +123,7 @@ export default function MemoryPanel() {
               <>
                 {currentContext.worldview && currentContext.worldview !== '（暂无世界观设定）' && (
                   <SectionCard title="L3 元记忆 · 世界观" color="purple">
-                    <pre className="text-xs text-gray-300 whitespace-pre-wrap font-sans">
+                    <pre className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap font-sans">
                       {currentContext.worldview}
                     </pre>
                   </SectionCard>
@@ -131,7 +131,7 @@ export default function MemoryPanel() {
 
                 {currentContext.outline && currentContext.outline !== '（暂无大纲）' && (
                   <SectionCard title="L2 情节记忆 · 大纲" color="indigo">
-                    <pre className="text-xs text-gray-300 whitespace-pre-wrap font-sans">
+                    <pre className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap font-sans">
                       {currentContext.outline}
                     </pre>
                   </SectionCard>
@@ -139,7 +139,7 @@ export default function MemoryPanel() {
 
                 {currentContext.keyEvents && (
                   <SectionCard title="L2 情节记忆 · 关键事件" color="blue">
-                    <pre className="text-xs text-gray-300 whitespace-pre-wrap font-sans">
+                    <pre className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap font-sans">
                       {currentContext.keyEvents}
                     </pre>
                   </SectionCard>
@@ -147,7 +147,7 @@ export default function MemoryPanel() {
 
                 {currentContext.recentSummaries && (
                   <SectionCard title="L1 上下文记忆 · 近期摘要" color="green">
-                    <pre className="text-xs text-gray-300 whitespace-pre-wrap font-sans">
+                    <pre className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap font-sans">
                       {currentContext.recentSummaries}
                     </pre>
                   </SectionCard>
@@ -155,7 +155,7 @@ export default function MemoryPanel() {
 
                 {currentContext.relatedExcerpts && (
                   <SectionCard title="L1 上下文记忆 · 历史检索" color="yellow">
-                    <pre className="text-xs text-gray-300 whitespace-pre-wrap font-sans">
+                    <pre className="text-xs text-[var(--text-secondary)] whitespace-pre-wrap font-sans">
                       {currentContext.relatedExcerpts}
                     </pre>
                   </SectionCard>
@@ -163,13 +163,13 @@ export default function MemoryPanel() {
 
                 {!currentContext.worldview && !currentContext.keyEvents &&
                  !currentContext.recentSummaries && !currentContext.relatedExcerpts && (
-                  <p className="text-xs text-gray-500 text-center py-8">
+                  <p className="text-xs text-[var(--text-muted)] text-center py-8">
                     暂无记忆上下文。执行一次 AI 续写或手动生成摘要。
                   </p>
                 )}
               </>
             ) : (
-              <p className="text-xs text-gray-500 text-center py-8">
+              <p className="text-xs text-[var(--text-muted)] text-center py-8">
                 点击右侧「AI 续写」执行后，这里将显示 AI 使用的记忆上下文。
               </p>
             )}
@@ -181,14 +181,14 @@ export default function MemoryPanel() {
           <div className="space-y-3">
             <button
               onClick={() => setShowAddEntry(true)}
-              className="w-full py-1.5 text-xs rounded bg-indigo-600/20 text-indigo-400
-                         hover:bg-indigo-600/40 transition-colors"
+              className="w-full py-1.5 text-xs rounded bg-[var(--accent)]/20 text-[var(--accent)]
+                         hover:bg-[var(--accent)]/40 transition-colors"
             >
               + 添加入口
             </button>
 
             {worldview.length === 0 && (
-              <p className="text-xs text-gray-500 text-center py-4">
+              <p className="text-xs text-[var(--text-muted)] text-center py-4">
                 暂无世界观设定。添加人物、地点、势力等来丰富你的世界。
               </p>
             )}
@@ -213,8 +213,8 @@ export default function MemoryPanel() {
             <button
               onClick={handleGenerateMemory}
               disabled={!apiKey || !currentChapter || generating}
-              className="w-full py-1.5 text-xs rounded bg-indigo-600/20 text-indigo-400
-                         hover:bg-indigo-600/40 transition-colors disabled:opacity-40"
+              className="w-full py-1.5 text-xs rounded bg-[var(--accent)]/20 text-[var(--accent)]
+                         hover:bg-[var(--accent)]/40 transition-colors disabled:opacity-40"
             >
               {generating ? '生成中...' : `为"${currentChapter?.title || '当前章'}"生成摘要与事件`}
             </button>
@@ -222,17 +222,17 @@ export default function MemoryPanel() {
             {/* Summaries */}
             {summaries.length > 0 && (
               <div>
-                <h4 className="text-xs font-medium text-gray-400 mb-2">章节摘要 ({summaries.length})</h4>
+                <h4 className="text-xs font-medium text-[var(--text-tertiary)] mb-2">章节摘要 ({summaries.length})</h4>
                 {summaries.map((s) => (
                   <div
                     key={s.id}
-                    className="bg-gray-800/50 border border-gray-700/50 rounded-lg p-2.5 mb-2 group"
+                    className="bg-[var(--bg-surface)]/50 border border-[var(--border-subtle)]/50 rounded-lg p-2.5 mb-2 group"
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-xs font-medium text-gray-300">{s.chapterTitle}</span>
+                      <span className="text-xs font-medium text-[var(--text-secondary)]">{s.chapterTitle}</span>
                       <button
                         onClick={() => removeSummary(s.id)}
-                        className="text-gray-600 hover:text-red-400 transition-colors
+                        className="text-[var(--text-muted)] hover:text-red-400 transition-colors
                                    opacity-0 group-hover:opacity-100"
                       >
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -240,7 +240,7 @@ export default function MemoryPanel() {
                         </svg>
                       </button>
                     </div>
-                    <p className="text-xs text-gray-400 line-clamp-3">{s.summary}</p>
+                    <p className="text-xs text-[var(--text-tertiary)] line-clamp-3">{s.summary}</p>
                   </div>
                 ))}
               </div>
@@ -249,24 +249,24 @@ export default function MemoryPanel() {
             {/* Key Events */}
             {keyEvents.length > 0 && (
               <div>
-                <h4 className="text-xs font-medium text-gray-400 mb-2">关键事件 ({keyEvents.length})</h4>
+                <h4 className="text-xs font-medium text-[var(--text-tertiary)] mb-2">关键事件 ({keyEvents.length})</h4>
                 {keyEvents.map((evt) => (
                   <div
                     key={evt.id}
-                    className="bg-gray-800/50 border border-gray-700/50 rounded-lg p-2.5 mb-2 group"
+                    className="bg-[var(--bg-surface)]/50 border border-[var(--border-subtle)]/50 rounded-lg p-2.5 mb-2 group"
                   >
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-1.5">
                         <span className={`text-[10px] ${
-                          evt.importance === 'major' ? 'text-yellow-400' : 'text-gray-500'
+                          evt.importance === 'major' ? 'text-yellow-400' : 'text-[var(--text-muted)]'
                         }`}>
                           {evt.importance === 'major' ? '★' : '·'}
                         </span>
-                        <span className="text-xs font-medium text-gray-300">{evt.title}</span>
+                        <span className="text-xs font-medium text-[var(--text-secondary)]">{evt.title}</span>
                       </div>
                       <button
                         onClick={() => removeKeyEvent(evt.id)}
-                        className="text-gray-600 hover:text-red-400 transition-colors
+                        className="text-[var(--text-muted)] hover:text-red-400 transition-colors
                                    opacity-0 group-hover:opacity-100"
                       >
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -274,14 +274,14 @@ export default function MemoryPanel() {
                         </svg>
                       </button>
                     </div>
-                    <p className="text-xs text-gray-400">{evt.description}</p>
+                    <p className="text-xs text-[var(--text-tertiary)]">{evt.description}</p>
                   </div>
                 ))}
               </div>
             )}
 
             {summaries.length === 0 && keyEvents.length === 0 && (
-              <p className="text-xs text-gray-500 text-center py-4">
+              <p className="text-xs text-[var(--text-muted)] text-center py-4">
                 还没有章节摘要或关键事件。写完一章后，点击上方按钮自动生成。
               </p>
             )}
@@ -292,16 +292,16 @@ export default function MemoryPanel() {
       {/* Add World Entry Modal */}
       {showAddEntry && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-5 w-[380px]">
-            <h3 className="text-lg font-semibold text-white mb-4">添加世界观入口</h3>
+          <div className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-xl p-5 w-[380px]">
+            <h3 className="text-lg font-semibold text-[var(--text-primary)] mb-4">添加世界观入口</h3>
             <div className="space-y-3">
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">类型</label>
+                <label className="text-xs text-[var(--text-tertiary)] mb-1 block">类型</label>
                 <select
                   value={newEntry.type}
                   onChange={(e) => setNewEntry({ ...newEntry, type: e.target.value as WorldEntry['type'] })}
-                  className="w-full px-2 py-1.5 text-sm bg-gray-800 border border-gray-700 rounded
-                             text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-2 py-1.5 text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded
+                             text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   {Object.entries(typeLabels).map(([value, label]) => (
                     <option key={value} value={value}>{label}</option>
@@ -309,40 +309,40 @@ export default function MemoryPanel() {
                 </select>
               </div>
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">名称 *</label>
+                <label className="text-xs text-[var(--text-tertiary)] mb-1 block">名称 *</label>
                 <input
                   type="text"
                   value={newEntry.name}
                   onChange={(e) => setNewEntry({ ...newEntry, name: e.target.value })}
                   placeholder="例如：张三"
-                  className="w-full px-2 py-1.5 text-sm bg-gray-800 border border-gray-700 rounded
-                             text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500"
+                  className="w-full px-2 py-1.5 text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded
+                             text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
                   autoFocus
                 />
               </div>
               <div>
-                <label className="text-xs text-gray-400 mb-1 block">备注</label>
+                <label className="text-xs text-[var(--text-tertiary)] mb-1 block">备注</label>
                 <textarea
                   value={newEntry.notes}
                   onChange={(e) => setNewEntry({ ...newEntry, notes: e.target.value })}
                   placeholder="性格、背景、外貌等"
                   rows={3}
-                  className="w-full px-2 py-1.5 text-sm bg-gray-800 border border-gray-700 rounded
-                             text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 resize-none"
+                  className="w-full px-2 py-1.5 text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded
+                             text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] resize-none"
                 />
               </div>
             </div>
             <div className="flex gap-3 justify-end mt-4">
               <button
                 onClick={() => setShowAddEntry(false)}
-                className="px-4 py-1.5 text-sm rounded bg-gray-800 text-gray-300 hover:bg-gray-700 transition-colors"
+                className="px-4 py-1.5 text-sm rounded bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]/80 transition-colors"
               >
                 取消
               </button>
               <button
                 onClick={handleAddWorldEntry}
                 disabled={!newEntry.name.trim()}
-                className="px-4 py-1.5 text-sm rounded bg-indigo-600 text-white hover:bg-indigo-500
+                className="px-4 py-1.5 text-sm rounded bg-[var(--accent)] text-[var(--text-primary)] hover:bg-[var(--accent-dark)]
                            transition-colors disabled:opacity-50"
               >
                 添加
@@ -373,7 +373,7 @@ function SectionCard({ title, color, children }: {
   }
 
   return (
-    <div className={`bg-gray-800/30 border ${borderColors[color]} rounded-lg overflow-hidden`}>
+    <div className={`bg-[var(--bg-surface)]/30 border ${borderColors[color]} rounded-lg overflow-hidden`}>
       <div className={`px-2.5 py-1.5 border-b ${borderColors[color]}`}>
         <span className={`text-[10px] font-medium ${textColors[color]}`}>{title}</span>
       </div>

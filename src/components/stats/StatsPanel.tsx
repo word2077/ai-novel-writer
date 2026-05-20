@@ -101,7 +101,7 @@ export default function StatsPanel() {
                   <span className="text-[var(--text-muted)]">{words.toLocaleString()}字</span>
                   <div className="w-24 h-1.5 bg-[var(--bg-surface)] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-indigo-500 rounded-full transition-all"
+                      className="h-full bg-[var(--accent)] rounded-full transition-all"
                       style={{ width: `${Math.min(100, (words / 5000) * 100)}%` }}
                     />
                   </div>
@@ -117,13 +117,13 @@ export default function StatsPanel() {
 
 function StatCard({ label, value, color }: { label: string; value: string; color: string }) {
   const colorMap: Record<string, string> = {
-    indigo: 'border-indigo-500/30 bg-indigo-500/5',
+    indigo: 'border-[var(--accent)]/30 bg-[var(--accent)]/5',
     green: 'border-green-500/30 bg-green-500/5',
     purple: 'border-purple-500/30 bg-purple-500/5',
     blue: 'border-blue-500/30 bg-blue-500/5',
   }
   const textMap: Record<string, string> = {
-    indigo: 'text-indigo-400',
+    indigo: 'text-[var(--accent)]',
     green: 'text-green-400',
     purple: 'text-purple-400',
     blue: 'text-blue-400',

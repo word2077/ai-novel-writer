@@ -153,22 +153,22 @@ export default function ProjectWizard() {
 
   // ─── Worldview Step ───────────────────────────────────
   return (
-    <div className="min-h-screen bg-gray-950 flex">
+    <div className="min-h-screen bg-[var(--bg-app)] flex">
       <div className="flex-1 max-w-4xl mx-auto p-8 overflow-y-auto">
-        <h1 className="text-2xl font-bold text-white mb-2">构建世界观</h1>
-        <p className="text-gray-400 mb-6">为《{currentProject?.name}》打造独特的世界</p>
+        <h1 className="text-2xl font-bold text-[var(--text-primary)] mb-2">构建世界观</h1>
+        <p className="text-[var(--text-tertiary)] mb-6">为《{currentProject?.name}》打造独特的世界</p>
 
         {/* Intro */}
         <div className="mb-6">
-          <label className="text-sm text-gray-300 mb-2 block">一句话简介 / 核心创意</label>
+          <label className="text-sm text-[var(--text-secondary)] mb-2 block">一句话简介 / 核心创意</label>
           <textarea
             value={intro}
             onChange={(e) => setIntro(e.target.value)}
             placeholder="用一句话描述你的故事创意，AI 将据此生成世界观...
 例如：人类星际帝国崩溃后，一支基因改造舰队在未知星域遭遇古老外星文明..."
             rows={3}
-            className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white
-                       placeholder-gray-500 focus:outline-none focus:border-indigo-500 resize-none" />
+            className="w-full px-4 py-3 bg-[var(--bg-panel)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)]
+                       placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] resize-none" />
           <button
             onClick={handleGenerateWorldview}
             disabled={!apiKey || !intro.trim() || generating}
@@ -181,26 +181,26 @@ export default function ProjectWizard() {
         {/* Categories */}
         <div className="space-y-4 mb-6">
           {categories.map((cat, catIdx) => (
-            <div key={catIdx} className="bg-gray-900 border border-gray-800 rounded-xl p-4">
+            <div key={catIdx} className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-xl p-4">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-base font-medium text-white">{cat.name}</h3>
+                <h3 className="text-base font-medium text-[var(--text-primary)]">{cat.name}</h3>
                 <button onClick={() => removeCategory(catIdx)}
-                  className="text-gray-600 hover:text-red-400 transition-colors text-sm">删除</button>
+                  className="text-[var(--text-muted)] hover:text-red-400 transition-colors text-sm">删除</button>
               </div>
 
               {/* Entries */}
               <div className="space-y-2">
                 {cat.entries.map((entry, entryIdx) => (
                   <div key={entryIdx}
-                    className="flex items-start gap-3 bg-gray-800/50 rounded-lg p-3 group">
+                    className="flex items-start gap-3 bg-[var(--bg-surface)]/50 rounded-lg p-3 group">
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-gray-200">{entry.name}</p>
+                      <p className="text-sm font-medium text-[var(--text-secondary)]">{entry.name}</p>
                       {entry.notes && (
-                        <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{entry.notes}</p>
+                        <p className="text-xs text-[var(--text-muted)] mt-0.5 line-clamp-2">{entry.notes}</p>
                       )}
                     </div>
                     <button onClick={() => removeEntry(catIdx, entryIdx)}
-                      className="text-gray-600 hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0">
+                      className="text-[var(--text-muted)] hover:text-red-400 transition-colors opacity-0 group-hover:opacity-100 flex-shrink-0">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M18 6L6 18M6 6l12 12" />
                       </svg>
@@ -223,42 +223,42 @@ export default function ProjectWizard() {
               onChange={(e) => setNewCatName(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter') addCategory(); if (e.key === 'Escape') setShowNewCat(false) }}
               placeholder="分类名（如：势力、种族、魔法体系...）"
-              className="flex-1 px-3 py-2 bg-gray-900 border border-gray-700 rounded-lg text-white text-sm
-                         placeholder-gray-500 focus:outline-none focus:border-indigo-500"
+              className="flex-1 px-3 py-2 bg-[var(--bg-panel)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)] text-sm
+                         placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]"
               autoFocus />
             <button onClick={addCategory}
-              className="px-3 py-2 bg-indigo-600 text-white text-sm rounded-lg hover:bg-indigo-500">确认</button>
+              className="px-3 py-2 bg-[var(--accent)] text-[var(--text-primary)] text-sm rounded-lg hover:bg-[var(--accent-dark)]">确认</button>
             <button onClick={() => setShowNewCat(false)}
-              className="px-3 py-2 bg-gray-800 text-gray-400 text-sm rounded-lg hover:bg-gray-700">取消</button>
+              className="px-3 py-2 bg-[var(--bg-surface)] text-[var(--text-tertiary)] text-sm rounded-lg hover:bg-[var(--bg-surface)]/80">取消</button>
           </div>
         ) : (
           <button onClick={() => setShowNewCat(true)}
-            className="w-full py-2.5 border-2 border-dashed border-gray-700 rounded-lg text-gray-500
-                       hover:border-gray-600 hover:text-gray-400 transition-colors text-sm mb-6">
+            className="w-full py-2.5 border-2 border-dashed border-[var(--border-subtle)] rounded-lg text-[var(--text-muted)]
+                       hover:border-[var(--border-default)] hover:text-[var(--text-tertiary)] transition-colors text-sm mb-6">
             + 添加分类
           </button>
         )}
 
         {/* Core conflict */}
         <div className="mb-6">
-          <label className="text-sm text-gray-300 mb-2 block">核心冲突 / 主线方向</label>
+          <label className="text-sm text-[var(--text-secondary)] mb-2 block">核心冲突 / 主线方向</label>
           <textarea
             value={coreConflict}
             onChange={(e) => setCoreConflict(e.target.value)}
             placeholder="描述故事的核心冲突或主线..."
             rows={2}
-            className="w-full px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white
-                       placeholder-gray-500 focus:outline-none focus:border-indigo-500 resize-none" />
+            className="w-full px-4 py-3 bg-[var(--bg-panel)] border border-[var(--border-subtle)] rounded-lg text-[var(--text-primary)]
+                       placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] resize-none" />
         </div>
 
         {/* Actions */}
         <div className="flex gap-3 justify-end pb-8">
           <button onClick={handleSkip}
-            className="px-4 py-2 rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700">
+            className="px-4 py-2 rounded-lg bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]">
             跳过
           </button>
           <button onClick={handleSaveWorldview}
-            className="px-6 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 font-medium">
+            className="px-6 py-2 rounded-lg bg-[var(--accent)] text-[var(--text-primary)] hover:bg-[var(--accent-dark)] font-medium">
             下一步：规划故事线
           </button>
         </div>
@@ -276,27 +276,27 @@ function AddEntryForm({ onAdd }: { onAdd: (name: string, notes: string) => void 
   if (!open) {
     return (
       <button onClick={() => setOpen(true)}
-        className="mt-2 text-xs text-gray-600 hover:text-gray-400 transition-colors">
+        className="mt-2 text-xs text-[var(--text-muted)] hover:text-[var(--text-tertiary)] transition-colors">
         + 添加条目
       </button>
     )
   }
 
   return (
-    <div className="mt-2 space-y-2 bg-gray-800/30 rounded-lg p-3">
+    <div className="mt-2 space-y-2 bg-[var(--bg-surface)]/30 rounded-lg p-3">
       <input value={name} onChange={(e) => setName(e.target.value)}
         placeholder="条目名" autoFocus
-        className="w-full px-2 py-1.5 text-sm bg-gray-800 border border-gray-700 rounded text-white
-                   placeholder-gray-500 focus:outline-none focus:border-indigo-500" />
+        className="w-full px-2 py-1.5 text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded text-[var(--text-primary)]
+                   placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]" />
       <textarea value={notes} onChange={(e) => setNotes(e.target.value)}
         placeholder="描述（可选）" rows={2}
-        className="w-full px-2 py-1.5 text-sm bg-gray-800 border border-gray-700 rounded text-white
-                   placeholder-gray-500 focus:outline-none focus:border-indigo-500 resize-none" />
+        className="w-full px-2 py-1.5 text-sm bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded text-[var(--text-primary)]
+                   placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] resize-none" />
       <div className="flex gap-2">
         <button onClick={() => { if (name.trim()) { onAdd(name.trim(), notes.trim()); setName(''); setNotes(''); setOpen(false) } }}
-          className="px-3 py-1 text-xs bg-indigo-600 text-white rounded hover:bg-indigo-500">添加</button>
+          className="px-3 py-1 text-xs bg-[var(--accent)] text-[var(--text-primary)] rounded hover:bg-[var(--accent-dark)]">添加</button>
         <button onClick={() => setOpen(false)}
-          className="px-3 py-1 text-xs bg-gray-700 text-gray-400 rounded hover:bg-gray-600">取消</button>
+          className="px-3 py-1 text-xs bg-[var(--bg-surface)] text-[var(--text-tertiary)] rounded hover:bg-[var(--bg-surface)]/80">取消</button>
       </div>
     </div>
   )
@@ -453,7 +453,7 @@ function StorylineBuilder({ projectId, worldviewIntro, coreConflict, projectStyl
     const children = getChildren(node.id)
     const isMain = node.type === 'main'
     const icon = isMain ? '⏺' : '└'
-    const titleColor = isMain ? 'text-blue-400' : 'text-gray-300'
+    const titleColor = isMain ? 'text-blue-400' : 'text-[var(--text-secondary)]'
 
     return (
       <div key={node.id}>
@@ -470,8 +470,8 @@ function StorylineBuilder({ projectId, worldviewIntro, coreConflict, projectStyl
                 setNodes(prev => prev.map(n => n.id === node.id ? { ...n, title: editTitle, updatedAt: Date.now() } : n))
                 setEditingId(null)
               }}}
-              className="text-sm bg-gray-800 text-white px-1.5 py-0.5 rounded border border-gray-700
-                         focus:outline-none focus:border-indigo-500 flex-1" autoFocus />
+              className="text-sm bg-[var(--bg-surface)] text-[var(--text-primary)] px-1.5 py-0.5 rounded border border-[var(--border-subtle)]
+                         focus:outline-none focus:border-[var(--accent)] flex-1" autoFocus />
           ) : (
             <span className={`text-sm flex-1 font-medium ${titleColor}`}>
               {node.title}
@@ -479,17 +479,17 @@ function StorylineBuilder({ projectId, worldviewIntro, coreConflict, projectStyl
           )}
           <div className="flex gap-0.5 opacity-0 group-hover:opacity-100">
             <button onClick={() => { setEditingId(node.id); setEditTitle(node.title) }}
-              className="text-gray-600 hover:text-gray-300 text-xs" title="编辑">✎</button>
+              className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] text-xs" title="编辑">✎</button>
             {isMain && (
               <button onClick={() => addBranch(node.id)}
-                className="text-gray-600 hover:text-blue-400 text-xs" title="添加子节点">+</button>
+                className="text-[var(--text-muted)] hover:text-blue-400 text-xs" title="添加子节点">+</button>
             )}
             <button onClick={() => setNodes(prev => prev.filter(n => n.id !== node.id))}
-              className="text-gray-600 hover:text-red-400 text-xs" title="删除">✕</button>
+              className="text-[var(--text-muted)] hover:text-red-400 text-xs" title="删除">✕</button>
           </div>
         </div>
         {node.summary && (
-          <p className="text-xs text-gray-500 ml-6" style={{ paddingLeft: depth * 20 }}>
+          <p className="text-xs text-[var(--text-muted)] ml-6" style={{ paddingLeft: depth * 20 }}>
             {node.summary}
           </p>
         )}
@@ -502,10 +502,10 @@ function StorylineBuilder({ projectId, worldviewIntro, coreConflict, projectStyl
   const mainLineNodes = rootNodes.filter(n => n.type === 'main')
 
   return (
-    <div className="min-h-screen bg-gray-950 flex">
+    <div className="min-h-screen bg-[var(--bg-app)] flex">
       <div className="flex-1 max-w-4xl mx-auto p-8 overflow-y-auto">
-        <h1 className="text-2xl font-bold text-white mb-2">规划故事线</h1>
-        <p className="text-gray-400 mb-6">搭建故事骨架：主线是故事的主要脉络，支持双主线叙事</p>
+        <h1 className="text-2xl font-bold text-[var(--text-primary)] mb-2">规划故事线</h1>
+        <p className="text-[var(--text-tertiary)] mb-6">搭建故事骨架：主线是故事的主要脉络，支持双主线叙事</p>
 
         <div className="flex gap-3 mb-6">
           <button onClick={handleAiRecommend}
@@ -521,26 +521,26 @@ function StorylineBuilder({ projectId, worldviewIntro, coreConflict, projectStyl
         </div>
 
         {/* Legend */}
-        <div className="flex gap-4 text-xs text-gray-600 mb-4">
+        <div className="flex gap-4 text-xs text-[var(--text-muted)] mb-4">
           <span>⏺ 主线</span><span>└ 支线</span>
         </div>
 
         {/* Tree — dual main line display */}
         {mainLineNodes.length === 0 ? (
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-4 mb-8 min-h-[200px] flex items-center justify-center">
-            <p className="text-gray-500 text-center py-12 text-sm">
+          <div className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-xl p-4 mb-8 min-h-[200px] flex items-center justify-center">
+            <p className="text-[var(--text-muted)] text-center py-12 text-sm">
               点击「+ 添加主线」搭建你的故事骨架，或使用 AI 推荐
             </p>
           </div>
         ) : mainLineNodes.length === 1 ? (
-          <div className="bg-gray-900 border border-gray-800 rounded-xl p-4 mb-8 min-h-[200px]">
+          <div className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-xl p-4 mb-8 min-h-[200px]">
             {rootNodes.map((n) => renderNode(n, 0))}
           </div>
         ) : (
           <div className="flex flex-col gap-4 mb-8">
             {mainLineNodes.map((mainNode, idx) => (
-              <div key={mainNode.id} className="bg-gray-900 border border-gray-800 rounded-xl p-4">
-                <div className="text-xs text-gray-500 mb-2">主线 #{idx + 1}</div>
+              <div key={mainNode.id} className="bg-[var(--bg-panel)] border border-[var(--border-default)] rounded-xl p-4">
+                <div className="text-xs text-[var(--text-muted)] mb-2">主线 #{idx + 1}</div>
                 {renderNode(mainNode, 0)}
                 {getChildren(mainNode.id).map(ch => renderNode(ch, 1))}
               </div>
@@ -551,9 +551,9 @@ function StorylineBuilder({ projectId, worldviewIntro, coreConflict, projectStyl
         {/* Actions */}
         <div className="flex gap-3 justify-end pb-8">
           <button onClick={onBack}
-            className="px-4 py-2 rounded-lg bg-gray-800 text-gray-300 hover:bg-gray-700">上一步</button>
+            className="px-4 py-2 rounded-lg bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface)]">上一步</button>
           <button onClick={handleSaveOutline}
-            className="px-6 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 font-medium">
+            className="px-6 py-2 rounded-lg bg-[var(--accent)] text-[var(--text-primary)] hover:bg-[var(--accent-dark)] font-medium">
             完成设置，开始写作
           </button>
         </div>

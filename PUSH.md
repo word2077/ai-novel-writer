@@ -63,6 +63,35 @@ git config user.name "Jun Li"
 
 ---
 
+## 本次更新 (2026-05-20, M5.1 — UI主题重构)
+
+### 设计方向
+**"Literary Bronze"** — 暗夜模式采用铜金文字 + 暗黑背景（灵感来自古代手抄本和青铜工艺），日间模式采用温暖的文学风白色主题。DFII 评分 11/15。
+
+### 变更
+1. **index.css** — 全面重写 CSS 变量
+   - 暗夜: `--text-primary: #E8D5A3` (暖金), `--text-secondary: #C4A265` (铜), `--accent: #D4A843` (亮金), `--bg-app: #0A0A0C` (暗黑)
+   - 日间: `--bg-app: #FAF9F6` (文学白), `--text-primary: #1A1815` (暖深灰), `--accent: #B8891E` (黄金)
+2. **全组件硬编码颜色替换** — `text-gray-*`/`bg-gray-*`/`text-indigo-*`/`border-indigo-*`/`accent-indigo-*` → `var(--*)`
+   - 涉及文件 (12个): AIPanelV2.tsx, AIPanel.tsx, WritingEditor.tsx, ProjectWizard.tsx, MemoryPanel.tsx, OutlineTree.tsx, RightPanel.tsx, LeftSidebar.tsx, ProjectList.tsx, ProjectCreate.tsx, SettingsModal.tsx, WorldviewCard.tsx, StatsPanel.tsx
+3. **body 字体系列** — 添加 `Noto Serif SC`, `Source Han Serif SC` (衬线备用)
+4. **编辑器文字颜色** — `.tiptap { color: var(--text-primary) }`
+5. **进度条颜色修复** — `accent-indigo-500` → `accent-[var(--accent)]`
+
+### 提交信息模板
+
+```
+style(M5.1): UI主题重构 — Literary Bronze
+
+- 暗夜: 铜金文字 (#E8D5A3) + 暗黑背景 (#0A0A0C)
+- 日间: 文学白 (#FAF9F6) + 暖灰文字
+- accent: indigo → gold (#D4A843)
+- 全组件 CSS 变量替换 (13个文件)
+- 进度条 accent-color 修复
+```
+
+---
+
 ## 本次更新 (2026-05-19, 配置维护)
 
 ### 变更
