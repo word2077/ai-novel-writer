@@ -26,6 +26,9 @@ export interface GlobalSettings {
   defaultTemperature: number
   defaultMaxTokens: number
   theme: 'dark' | 'light'
+  backupEnabled: boolean
+  backupInterval: number     // 分钟
+  backupFolder: string
 }
 
 // ─── Memory Types ─────────────────────────────────────

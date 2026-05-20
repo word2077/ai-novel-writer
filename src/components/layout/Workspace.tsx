@@ -7,6 +7,7 @@ import { useStatsStore } from '@/stores/statsStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { getProject } from '@/services/db'
 import { useResizable } from '@/hooks/useResizable'
+import { createProjectSnapshot, isElectron } from '@/services/fileStorage'
 import type { EditorRef } from '@/components/editor/WritingEditor'
 import LeftSidebar from './LeftSidebar'
 import CenterEditor from './CenterEditor'
@@ -48,6 +49,25 @@ export default function Workspace() {
       loadStats(p.id)
     })
   }, [id, setCurrentProject, loadChapters, loadWorldview, loadSummaries, loadKeyEvents, loadOutline, loadSettings, loadStats, navigate])
+
+  // Auto backup listener (Electron only)
+  useEffect(() => {
+    if (!isElectron()) return
+    const cleanup = window.electronAPI!.onBackupTrigger(async () => {
+      try {
+        const settings = useSettingsStore.getState()
+        if (!settings.backupEnabled || !settings.backupFolder || !currentProject) return
+        const snapshot = await createProjectSnapshot(currentProject.id)
+        const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
+        const backupPath = `${settings.backupFolder}/backup-${currentProject.name}-${timestamp}.json`
+        await window.electronAPI!.saveFile(backupPath, snapshot)
+        console.log('[AutoBackup] 备份成功:', backupPath)
+      } catch (err) {
+        console.error('[AutoBackup] 备份失败:', err)
+      }
+    })
+    return cleanup
+  }, [currentProject])
 
   if (!currentProject) {
     return <div className="min-h-screen bg-[var(--bg-app)] flex items-center justify-center text-[var(--text-tertiary)]">加载中...</div>

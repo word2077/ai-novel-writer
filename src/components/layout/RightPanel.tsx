@@ -10,6 +10,7 @@ import type { OutlineNode, VolumeChapterPlan } from '@/types'
 import AIPanelV2 from '@/components/ai/AIPanelV2'
 import MemoryPanel from '@/components/memory/MemoryPanel'
 import StatsPanel from '@/components/stats/StatsPanel'
+import ExportDialog from '@/components/shared/ExportDialog'
 
 interface RightPanelProps {
   width?: number
@@ -26,6 +27,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
   const { toast } = useToast()
   const [generatingPlan, setGeneratingPlan] = useState(false)
   const [editingPlan, setEditingPlan] = useState<VolumeChapterPlan | null>(null)
+  const [showExport, setShowExport] = useState(false)
 
   const rootNodes = outlineNodes.filter((n) => n.parentId === null).sort((a, b) => a.order - b.order)
   const getChildren = (parentId: string) =>
@@ -257,8 +259,15 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
       {/* TOC */}
       {tab === 'toc' && (
         <div className="flex-1 overflow-y-auto">
-          {/* AI Auto-Assign Button */}
+          {/* Export + AI Auto-Assign Buttons */}
           <div className="p-2 border-b border-[var(--border-subtle)] space-y-1">
+            <button
+              onClick={() => setShowExport(true)}
+              className="w-full py-1.5 text-xs rounded bg-[var(--accent)]/20 text-[var(--accent)]
+                         hover:bg-[var(--accent)]/40 transition-colors"
+            >
+              📥 导出
+            </button>
             <button
               onClick={handleAutoAssign}
               disabled={!apiKey || generatingPlan || outlineNodes.length === 0}
@@ -377,6 +386,7 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
       {/* Memory */}
       {tab === 'memory' && <MemoryPanel />}
       {tab === 'stats' && <StatsPanel />}
+      {showExport && <ExportDialog onClose={() => setShowExport(false)} />}
     </aside>
   )
 }

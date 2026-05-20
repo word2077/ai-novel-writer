@@ -15,6 +15,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   defaultTemperature: 0.8,
   defaultMaxTokens: 1024,
   theme: 'dark',
+  backupEnabled: false,
+  backupInterval: 10,
+  backupFolder: '',
   loaded: false,
 
   load: async () => {
@@ -29,6 +32,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         defaultTemperature: (existing.defaultTemperature as number) ?? 0.8,
         defaultMaxTokens: (existing.defaultMaxTokens as number) ?? 1024,
         theme: theme as 'dark' | 'light',
+        backupEnabled: (existing.backupEnabled as boolean) ?? false,
+        backupInterval: (existing.backupInterval as number) ?? 10,
+        backupFolder: (existing.backupFolder as string) || '',
         loaded: true,
       })
     } else {
@@ -53,6 +59,9 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       defaultTemperature: merged.defaultTemperature,
       defaultMaxTokens: merged.defaultMaxTokens,
       theme: merged.theme,
+      backupEnabled: merged.backupEnabled,
+      backupInterval: merged.backupInterval,
+      backupFolder: merged.backupFolder,
     })
   },
 

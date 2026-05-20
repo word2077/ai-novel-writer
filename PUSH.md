@@ -63,6 +63,51 @@ git config user.name "Jun Li"
 
 ---
 
+## 本次更新 (2026-05-20, M6 — 导出与桌面化)
+
+### Phase 1: 导出服务
+1. **新增依赖** — `docx`, `jszip`, `file-saver`, `@types/file-saver`
+2. **导出服务** — `src/services/export/` 目录（types, index, epub, docx, txt）
+   - EPUB: JSZip 构建完整 EPUB 2.0 结构（封面/目录/章节/世界观附录）
+   - DOCX: docx 包生成 Word 文档（封面/目录/章节/附录 + HTML→Paragraph 转换）
+   - TXT: UTF-8 BOM 纯文本（章节分隔 + 可选附录）
+   - JSON: 完整项目数据快照
+3. **ExportDialog** — 导出格式选择 + 选项（封面/世界观/标题页）+ 作者署名
+4. **RightPanel** — TOC tab 添加「📥 导出」按钮
+
+### Phase 2: Electron 集成
+1. **新增依赖** — `electron`, `electron-builder`, `tsx`, `concurrently`, `wait-on`
+2. **electron/main.ts** — 主进程（BrowserWindow, IPC handler, 备份定时器）
+3. **electron/preload.ts** — contextBridge 暴露 `window.electronAPI`
+4. **HashRouter 切换** — `src/main.tsx` BrowserRouter → HashRouter（兼容 file://）
+5. **package.json** — main/scripts/build 配置（NSIS Windows 安装包）
+6. **类型声明** — `vite-env.d.ts` 添加 ElectronAPI 接口
+
+### Phase 3: 本地文件持久化
+1. **fileStorage.ts** — ProjectSnapshot 快照 + 文件夹读写 + IndexedDB 恢复
+2. **ProjectList.tsx** — Electron 模式显示「📂 打开本地项目」按钮
+
+### Phase 4: 自动备份
+1. **GlobalSettings** — 新增 `backupEnabled`, `backupInterval`, `backupFolder`
+2. **SettingsModal** — Electron 模式显示备份配置区（开关/间隔/文件夹）
+3. **settingsStore** — 备份字段默认值 + 持久化
+4. **Workspace.tsx** — 监听 `backup:trigger` 事件，自动保存项目快照
+
+### 提交信息模板
+
+```
+feat: M6 导出与桌面化
+
+- EPUB/DOCX/TXT/JSON 多格式导出 (jszip + docx + file-saver)
+- Electron 桌面应用集成 (main + preload + electron-builder)
+- HashRouter 切换 (兼容 file:// 协议)
+- 本地文件持久化 (ProjectSnapshot 快照 + 文件夹读写)
+- 自动备份 (定时保存项目数据)
+- 新增依赖: electron, docx, jszip, file-saver, tsx, concurrently, wait-on
+```
+
+---
+
 ## 本次更新 (2026-05-20, M5.1 — UI主题重构)
 
 ### 设计方向

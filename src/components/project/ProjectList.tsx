@@ -5,6 +5,8 @@ import { useSettingsStore } from '@/stores/settingsStore'
 import ProjectCreate from './ProjectCreate'
 import SettingsModal from '@/components/settings/SettingsModal'
 import { deleteProject } from '@/services/db'
+import { useToast } from '@/components/shared/Toast'
+import { isElectron, selectProjectFolder, loadProjectFromFolder, restoreSnapshotToDB } from '@/services/fileStorage'
 
 export default function ProjectList() {
   const { projects, loadProjects, removeProject } = useProjectStore()
@@ -12,6 +14,8 @@ export default function ProjectList() {
   const [showCreate, setShowCreate] = useState(false)
   const [showSettings, setShowSettings] = useState(false)
   const [deleteId, setDeleteId] = useState<string | null>(null)
+  const [openingLocal, setOpeningLocal] = useState(false)
+  const { toast } = useToast()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -23,6 +27,22 @@ export default function ProjectList() {
     await deleteProject(id)
     removeProject(id)
     setDeleteId(null)
+  }
+
+  const handleOpenLocalProject = async () => {
+    setOpeningLocal(true)
+    try {
+      const folder = await selectProjectFolder()
+      if (!folder) return
+      const snapshot = await loadProjectFromFolder(folder)
+      await restoreSnapshotToDB(snapshot)
+      await loadProjects()
+      toast('success', `已从文件夹加载项目「${snapshot.project.name}」`)
+    } catch (err) {
+      toast('error', `加载失败: ${err instanceof Error ? err.message : '未知错误'}`)
+    } finally {
+      setOpeningLocal(false)
+    }
   }
 
   return (
@@ -43,6 +63,19 @@ export default function ProjectList() {
           </button>
         </div>
         <p className="text-[var(--text-tertiary)] mb-8">用AI辅助创作长中篇小说，保持世界观与情节的连贯性</p>
+
+        {/* Open local project (Electron only) */}
+        {isElectron() && (
+          <div className="mb-4">
+            <button
+              onClick={handleOpenLocalProject}
+              disabled={openingLocal}
+              className="px-4 py-2 rounded-lg bg-[var(--accent)]/20 text-[var(--accent)]
+                         hover:bg-[var(--accent)]/40 transition-colors disabled:opacity-40 text-sm">
+              {openingLocal ? '加载中...' : '📂 打开本地项目'}
+            </button>
+          </div>
+        )}
 
         {/* Project cards */}
         {projects.length > 0 && (
