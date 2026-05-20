@@ -16,7 +16,8 @@
 
 | 字段 | 值 |
 |------|-----|
-| 当前版本 | v0.5 (M1~M5) |
+| 当前版本 | V1.0 (M1~M6) |
+| 最新 Release | `release/AI小说创作助手 Setup 1.0.0.exe` (102MB) |
 | 开发环境 | Windows, Node.js v24.15.0, npm 11.12.1 |
 
 ## 仓库简介 (GitHub Description)
