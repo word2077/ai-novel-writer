@@ -5,7 +5,7 @@ import { useSettingsStore } from '@/stores/settingsStore'
 import { useMemoryStore } from '@/stores/memoryStore'
 import { useToast } from '@/components/shared/Toast'
 import { generateVolumeChapterPlan } from '@/services/deepseek'
-import { saveChapter, saveVolumePlan } from '@/services/db'
+import { saveChapter, saveVolumePlan, saveOutlineNode } from '@/services/db'
 import type { OutlineNode, VolumeChapterPlan } from '@/types'
 import AIPanelV2 from '@/components/ai/AIPanelV2'
 import MemoryPanel from '@/components/memory/MemoryPanel'
@@ -21,7 +21,7 @@ interface RightPanelProps {
 export default function RightPanel({ width = 320, getEditorSelection, replaceEditorSelection }: RightPanelProps) {
   const [tab, setTab] = useState<'toc' | 'ai' | 'memory' | 'stats'>('toc')
   const { chapters, currentChapter, setCurrentChapter, addChapter } = useProjectStore()
-  const { nodes: outlineNodes, volumePlan, setVolumePlan } = useOutlineStore()
+  const { nodes: outlineNodes, volumePlan, setVolumePlan, loadOutline } = useOutlineStore()
   const { apiKey, model } = useSettingsStore()
   const { worldview } = useMemoryStore()
   const { toast } = useToast()
@@ -82,13 +82,38 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
     }
   }
 
-  // ─── Apply Plan (create Chapter records) ─────────────────
+  // ─── Apply Plan (create Chapter records + outline nodes) ──
   const handleApplyPlan = async () => {
     const plan = editingPlan || volumePlan
     if (!plan) return
 
     let createdCount = 0
+    let firstChapter: any = null
+
     for (const vol of plan.volumes) {
+      // Create volume-level outline node (main type)
+      let volNode = outlineNodes.find(n => n.title === vol.title && n.type === 'main' && n.parentId === null)
+      if (!volNode) {
+        volNode = {
+          id: crypto.randomUUID(),
+          projectId: plan.projectId,
+          parentId: null,
+          type: 'main' as any,
+          lineId: '',
+          title: vol.title,
+          summary: vol.summary,
+          keywords: [],
+          chapterId: null,
+          foreshadowing: '',
+          order: outlineNodes.filter(n => n.parentId === null).length,
+          expanded: true,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        }
+        volNode.lineId = volNode.id
+        await saveOutlineNode(volNode as any)
+      }
+
       for (const ch of vol.chapters) {
         const existingChapter = chapters.find(c => c.title === ch.title)
         if (!existingChapter) {
@@ -104,11 +129,46 @@ export default function RightPanel({ width = 320, getEditorSelection, replaceEdi
           }
           await saveChapter(chapter as any)
           addChapter(chapter as any)
+
+          // Create outline node linked to this chapter
+          await saveOutlineNode({
+            id: crypto.randomUUID(),
+            projectId: plan.projectId,
+            parentId: volNode!.id,
+            type: 'branch' as any,
+            lineId: volNode!.lineId,
+            title: ch.title,
+            summary: ch.summary,
+            keywords: [],
+            chapterId: ch.id,
+            foreshadowing: '',
+            order: outlineNodes.filter(n => n.parentId === volNode!.id).length + createdCount,
+            expanded: true,
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+          } as any)
+
+          if (!firstChapter) firstChapter = chapter
           createdCount++
         }
       }
     }
-    toast('success', `已创建 ${createdCount} 个新章节`)
+
+    // Persist plan and reload outline
+    saveVolumePlan({ ...plan, aiGenerated: true, createdAt: plan.createdAt || Date.now(), updatedAt: Date.now() })
+    await setVolumePlan({ ...plan, aiGenerated: true, createdAt: plan.createdAt || Date.now(), updatedAt: Date.now() })
+
+    // Reload outline to get the new nodes
+    await loadOutline(plan.projectId)
+    setEditingPlan(null)
+
+    // Auto-select first chapter
+    if (firstChapter) {
+      setCurrentChapter(firstChapter)
+      toast('success', `已创建 ${createdCount} 个章节，已打开第一章`)
+    } else {
+      toast('success', `已创建 ${createdCount} 个章节`)
+    }
   }
 
   // ─── Plan Editing Helpers ─────────────────────────────────

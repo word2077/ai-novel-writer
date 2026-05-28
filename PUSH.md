@@ -16,13 +16,13 @@
 
 | 字段 | 值 |
 |------|-----|
-| 当前版本 | V1.0 (M1~M6) |
-| 最新 Release | `release/AI小说创作助手 Setup 1.0.0.exe` (102MB) |
+| 当前版本 | V1.1 (M1~M6 + Bug修复) |
+| 最新 Release | `release/AI小说创作助手 Setup 1.1.0.exe` |
 | 开发环境 | Windows, Node.js v24.15.0, npm 11.12.1 |
 
 ## 仓库简介 (GitHub Description)
 
-> AI 原生长篇小说创作工具 — 世界观构建、主线/支线故事骨架、AI续写润色、一致性检查、自动分卷、写作统计
+> AI 原生长篇小说创作工具 V1.0 — 世界观构建、主线/支线故事骨架、AI续写润色、一致性检查、自动分卷、多格式导出(EPUB/DOCX/TXT)、Electron桌面应用、写作统计
 
 ## 推送工作流
 
@@ -61,6 +61,29 @@ git config user.name "Jun Li"
 - `tsconfig.tsbuildinfo` 已加入 `.gitignore`（编译产物）
 - 大型二进制文件不要提交
 - 每次推送前运行 `npx tsc --noEmit` 确保无类型错误
+
+---
+
+## 本次更新 (2026-05-21, V1.1 — Bug修复与优化)
+
+### 修复
+1. **Electron 白屏** — `vite.config.ts` 添加 `base: './'`，修复 file:// 协议下资源路径
+2. **AI 分卷章节无法选中** — `RightPanel.tsx` `handleApplyPlan` 修复：
+   - 确认应用后自动创建大纲节点 + 链接章节
+   - 目录树即时刷新显示新章节
+   - 自动打开第一章进入编辑器
+3. **组件硬编码颜色收尾** — OutlineTree、MemoryPanel、WritingEditor 等组件主题变量补全
+
+### 提交信息模板
+
+```
+fix: V1.1 — Electron白屏修复 + AI分卷章节链接 + 主题变量补全
+
+- vite.config.ts base: './' (修复 Electron 白屏)
+- RightPanel handleApplyPlan 创建大纲节点并链接章节
+- 确认应用后自动打开第一章
+- 组件主题变量补全 (OutlineTree/MemoryPanel/WritingEditor)
+```
 
 ---
 
